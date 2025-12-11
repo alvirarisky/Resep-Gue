@@ -1,0 +1,231 @@
+/* Import font & Ikon */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css');
+
+:root {
+    --cookpad-green: #2ecc71; /* Hijau Cookpad */
+    --cookpad-green-dark: #27ae60;
+    --cookpad-orange: #f39c12; /* Oranye Cookpad */
+    --text-color-light: #555;
+    --text-color-dark: #333;
+    --border-color: #ddd;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffffff; /* Background utama */
+    color: var(--text-color-dark);
+    min-height: 100vh;
+    display: flex; /* Untuk layout full height */
+    flex-direction: column; /* Untuk menempatkan footer di bawah */
+}
+
+/* ----------------------------- */
+/* --- Navbar Atas --- */
+/* ----------------------------- */
+.navbar-top {
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 0;
+}
+.navbar-top .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--cookpad-green);
+}
+.navbar-top .navbar-brand i {
+    margin-right: 5px;
+    font-size: 1.8rem;
+    color: var(--cookpad-orange);
+}
+.navbar-top .btn-outline-success {
+    color: var(--cookpad-green);
+    border-color: var(--cookpad-green);
+}
+.navbar-top .btn-outline-success:hover {
+    background-color: var(--cookpad-green);
+    color: #fff;
+}
+.navbar-top .btn-primary {
+    background-color: var(--cookpad-orange);
+    border-color: var(--cookpad-orange);
+    font-weight: 600;
+}
+.navbar-top .btn-primary:hover {
+    background-color: darken(var(--cookpad-orange), 10%);
+    border-color: darken(var(--cookpad-orange), 10%);
+}
+
+/* ----------------------------- */
+/* --- Main Content Area --- */
+/* ----------------------------- */
+.main-wrapper {
+    display: flex;
+    flex-grow: 1; /* Biar dia ngisi sisa tinggi layar */
+}
+
+/* --- Sidebar Kiri --- */
+.sidebar {
+    width: 280px; /* Lebar sidebar */
+    background-color: #fff;
+    border-right: 1px solid var(--border-color);
+    padding: 1rem;
+    flex-shrink: 0; /* Biar nggak ikut mengecil */
+}
+.sidebar .sidebar-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar .sidebar-header .brand-icon {
+    font-size: 2.2rem;
+    color: var(--cookpad-orange);
+    margin-right: 10px;
+}
+.sidebar .sidebar-header .brand-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cookpad-green);
+}
+
+.sidebar .nav-link {
+    color: var(--text-color-dark);
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.25rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+.sidebar .nav-link i {
+    font-size: 1.2rem;
+    margin-right: 10px;
+    color: var(--text-color-light);
+}
+.sidebar .nav-link:hover {
+    background-color: #f0f2f5;
+    color: var(--cookpad-green-dark);
+}
+.sidebar .nav-link.active {
+    background-color: var(--cookpad-green);
+    color: #fff;
+}
+.sidebar .nav-link.active i {
+    color: #fff;
+}
+.sidebar .sidebar-section-title {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+}
+
+/* --- Konten Utama Area (Kanan) --- */
+.content-area {
+    flex-grow: 1; /* Biar dia ngisi semua sisa ruang */
+    padding: 2rem;
+}
+
+/* Search bar besar di tengah */
+.main-search-bar {
+    text-align: center;
+    margin-bottom: 3rem;
+    margin-top: 1rem;
+}
+.main-search-bar .input-group {
+    max-width: 600px;
+    margin: 0 auto;
+}
+.main-search-bar .form-control {
+    border-radius: 50px 0 0 50px !important; /* Bikin pinggirnya bulet */
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    height: auto;
+}
+.main-search-bar .form-control:focus {
+    border-color: var(--cookpad-green);
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25);
+}
+.main-search-bar .btn {
+    border-radius: 0 50px 50px 0 !important;
+    background-color: var(--cookpad-orange);
+    border-color: var(--cookpad-orange);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.main-search-bar .btn:hover {
+    background-color: darken(var(--cookpad-orange), 10%);
+    border-color: darken(var(--cookpad-orange), 10%);
+}
+
+/* Grid Resep */
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-color-dark);
+}
+
+.recipe-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden; /* Penting untuk gambar */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: var(--text-color-dark);
+}
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.recipe-card img {
+    width: 100%;
+    height: 180px; /* Tinggi gambar seragam */
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.recipe-card:hover img {
+    transform: scale(1.05); /* Efek zoom sedikit */
+}
+.recipe-card .card-body {
+    padding: 1rem;
+}
+.recipe-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-color-dark);
+}
+.recipe-card .card-text {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: #fff;
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+    text-align: center;
+    color: var(--text-color-light);
+    font-size: 0.9rem;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        position: static; /* Gak nempel lagi */
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .main-wrapper {
+        flex-direction: column;
+    }
+}
